@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Gallery | THE ORIENTAL FOUNDATION SCHOOL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/jpeg" href="assets/images/ofs-logo.jpg?v=2" />
+  <link rel="apple-touch-icon" href="assets/images/ofs-logo.jpg?v=2" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=2" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Photo Gallery</span></div>
+        <h1>Campus Moments &amp; Gallery</h1>
+        <p>Explore life at OFS. Click any photograph to open the interactive full-screen viewer.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="tab-bar" id="galleryFilters">
+          <button class="tab-btn active" data-cat="All">All Photos</button>
+          <button class="tab-btn" data-cat="Campus">Campus</button>
+          <button class="tab-btn" data-cat="Academics">Academics &amp; Labs</button>
+          <button class="tab-btn" data-cat="Sports">Sports</button>
+        </div>
+
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close Lightbox">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <h3 id="lightboxTitle" style="color:#ffffff;margin-bottom:0.35rem;"></h3>
+      <p id="lightboxCaption" style="color:#cbd5e1;font-size:0.95rem;"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:1.1rem;">
+            <img src="assets/images/ofs-logo.jpg?v=2" alt="OFS Logo" class="brand-logo" />
+            <div class="brand-text">
+              <span class="brand-name" style="color:#ffffff;">THE ORIENTAL FOUNDATION SCHOOL</span>
+              <span class="brand-sub" style="color:var(--gold-400);">Knowledge • Character • Excellence</span>
+            </div>
+          </div>
+          <p style="font-size:0.92rem;line-height:1.7;margin-bottom:1rem;">
+            A premier CBSE-affiliated co-educational institution blending academic rigor, NEP 2020 experiential learning, values, and holistic excellence.
+          </p>
+          <span class="badge-cbse">Affiliated to CBSE, New Delhi | Affiliation No. 3430612 | School Code: 66712</span>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Explore School</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About &amp; Heritage</a></li>
+            <li><a href="academics.html">CBSE Academics</a></li>
+            <li><a href="admissions.html">Admissions &amp; Fee Structure</a></li>
+            <li><a href="campus.html">Campus &amp; Laboratories</a></li>
+            <li><a href="co-curricular.html">Sports &amp; Clubs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Parent Portals</h4>
+          <ul class="footer-links">
+            <li><a href="notices.html">Notices &amp; Circulars</a></li>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+            <li><a href="disclosure.html">Mandatory Public Disclosure</a></li>
+            <li><a href="admissions.html#eligibility">Age Eligibility Checker</a></li>
+            <li><a href="contact.html">Book a Campus Visit</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Reach Us</h4>
+          <ul class="footer-links">
+            <li>📍 Mohandih (Ghatiyali), Pindrajora, Bokaro, Jharkhand - 827010</li>
+            <li>📞 <a href="tel:+917033841626">+91 7033841626</a></li>
+            <li>✉️ <a href="mailto:info@ofsbokaro.com">info@ofsbokaro.com</a></li>
+            <li>🕒 Mon – Sat: 8:30 AM – 3:00 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 The Oriental Foundation School. All Rights Reserved.</span>
+        <span>Designed for Excellence • Mobile &amp; Desktop Responsive</span>
+      </div>
+    </div>
+  </footer>
+  <button class="back-to-top" id="backToTop" aria-label="Scroll back to top">↑</button>
+  <script src="assets/js/data.js?v=2"></script>
+  <script src="assets/js/app.js?v=2"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("galleryGrid");
+      const lightbox = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightboxImg");
+      const lbTitle = document.getElementById("lightboxTitle");
+      const lbCap = document.getElementById("lightboxCaption");
+
+      function renderGallery(cat) {
+        const items = cat === "All" ? window.OFS_DATA.gallery : window.OFS_DATA.gallery.filter((g) => g.category === cat);
+        grid.innerHTML = items
+          .map(
+            (g) => `
+            <div class="gallery-item" data-id="${g.id}">
+              <img src="${g.image}" alt="${g.title}" loading="lazy" />
+              <div class="gallery-caption">
+                <span style="font-size:0.75rem;color:var(--gold-400);font-weight:700;text-transform:uppercase;">${g.category}</span>
+                <div style="font-weight:700;font-size:1rem;">${g.title}</div>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+
+        grid.querySelectorAll(".gallery-item").forEach((el) => {
+          el.addEventListener("click", () => {
+            const item = window.OFS_DATA.gallery.find((x) => x.id === Number(el.getAttribute("data-id")));
+            if (!item) return;
+            lbImg.src = item.image;
+            lbImg.alt = item.title;
+            lbTitle.textContent = item.title;
+            lbCap.textContent = item.caption;
+            lightbox.classList.add("open");
+          });
+        });
+      }
+
+      document.querySelectorAll("#galleryFilters .tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#galleryFilters .tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderGallery(btn.getAttribute("data-cat"));
+        });
+      });
+
+      document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("open"));
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) lightbox.classList.remove("open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") lightbox.classList.remove("open");
+      });
+
+      renderGallery("All");
+    });
+  </script>
+</body>
+</html>

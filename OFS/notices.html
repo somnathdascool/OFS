@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notices &amp; Circulars | THE ORIENTAL FOUNDATION SCHOOL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/jpeg" href="assets/images/ofs-logo.jpg?v=2" />
+  <link rel="apple-touch-icon" href="assets/images/ofs-logo.jpg?v=2" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=2" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Notices &amp; Circulars</span></div>
+        <h1>Official Notice Board &amp; Circulars</h1>
+        <p>Search and filter real-time school announcements, exam date sheets, holiday schedules, and event circulars.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="card" style="padding:1.25rem 1.5rem;margin-bottom:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+          <div class="tab-bar" style="margin-bottom:0;" id="noticeFilterBar">
+            <button class="tab-btn active" data-cat="All">All</button>
+            <button class="tab-btn" data-cat="Admissions">Admissions</button>
+            <button class="tab-btn" data-cat="Examinations">Examinations</button>
+            <button class="tab-btn" data-cat="Academics">Academics</button>
+            <button class="tab-btn" data-cat="Events">Events</button>
+            <button class="tab-btn" data-cat="Holidays">Holidays</button>
+          </div>
+          <input type="search" id="noticeSearch" class="form-control" style="max-width:300px;" placeholder="🔍 Search notices..." aria-label="Search notices" />
+        </div>
+
+        <div id="noticesContainer" class="grid-2" style="gap:1.5rem;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:1.1rem;">
+            <img src="assets/images/ofs-logo.jpg?v=2" alt="OFS Logo" class="brand-logo" />
+            <div class="brand-text">
+              <span class="brand-name" style="color:#ffffff;">THE ORIENTAL FOUNDATION SCHOOL</span>
+              <span class="brand-sub" style="color:var(--gold-400);">Knowledge • Character • Excellence</span>
+            </div>
+          </div>
+          <p style="font-size:0.92rem;line-height:1.7;margin-bottom:1rem;">
+            A premier CBSE-affiliated co-educational institution blending academic rigor, NEP 2020 experiential learning, values, and holistic excellence.
+          </p>
+          <span class="badge-cbse">Affiliated to CBSE, New Delhi | Affiliation No. 3430612 | School Code: 66712</span>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Explore School</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About &amp; Heritage</a></li>
+            <li><a href="academics.html">CBSE Academics</a></li>
+            <li><a href="admissions.html">Admissions &amp; Fee Structure</a></li>
+            <li><a href="campus.html">Campus &amp; Laboratories</a></li>
+            <li><a href="co-curricular.html">Sports &amp; Clubs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Parent Portals</h4>
+          <ul class="footer-links">
+            <li><a href="notices.html">Notices &amp; Circulars</a></li>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+            <li><a href="disclosure.html">Mandatory Public Disclosure</a></li>
+            <li><a href="admissions.html#eligibility">Age Eligibility Checker</a></li>
+            <li><a href="contact.html">Book a Campus Visit</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Reach Us</h4>
+          <ul class="footer-links">
+            <li>📍 Mohandih (Ghatiyali), Pindrajora, Bokaro, Jharkhand - 827010</li>
+            <li>📞 <a href="tel:+917033841626">+91 7033841626</a></li>
+            <li>✉️ <a href="mailto:info@ofsbokaro.com">info@ofsbokaro.com</a></li>
+            <li>🕒 Mon – Sat: 8:30 AM – 3:00 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 The Oriental Foundation School. All Rights Reserved.</span>
+        <span>Designed for Excellence • Mobile &amp; Desktop Responsive</span>
+      </div>
+    </div>
+  </footer>
+  <button class="back-to-top" id="backToTop" aria-label="Scroll back to top">↑</button>
+  <script src="assets/js/data.js?v=2"></script>
+  <script src="assets/js/app.js?v=2"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      let activeCat = "All";
+      let query = "";
+
+      function renderNotices() {
+        const list = window.OFS_DATA.notices.filter((n) => {
+          const catMatch = activeCat === "All" || n.category === activeCat;
+          const qMatch =
+            !query ||
+            n.title.toLowerCase().includes(query) ||
+            n.summary.toLowerCase().includes(query) ||
+            n.details.toLowerCase().includes(query);
+          return catMatch && qMatch;
+        });
+
+        const container = document.getElementById("noticesContainer");
+        if (!list.length) {
+          container.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;">No circulars matched your filter.</div>`;
+          return;
+        }
+
+        container.innerHTML = list
+          .map(
+            (n) => `
+            <article class="card ${n.pinned ? "card-accent-crimson" : "card-accent-top"}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap;">
+                <span class="eyebrow" style="margin-bottom:0;">${n.pinned ? "📌 Pinned • " : ""}${n.category}</span>
+                <span style="font-size:0.84rem;color:var(--text-light);font-weight:600;">Ref: ${n.id} • ${n.date}</span>
+              </div>
+              <h3 style="font-size:1.22rem;margin-bottom:0.55rem;">${n.title}</h3>
+              <p style="font-size:0.94rem;color:var(--text-muted);margin-bottom:0.25rem;">${n.details}</p>
+            </article>
+          `
+          )
+          .join("");
+      }
+
+      document.querySelectorAll("#noticeFilterBar .tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#noticeFilterBar .tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCat = btn.getAttribute("data-cat");
+          renderNotices();
+        });
+      });
+
+      document.getElementById("noticeSearch").addEventListener("input", (e) => {
+        query = e.target.value.trim().toLowerCase();
+        renderNotices();
+      });
+
+      renderNotices();
+    });
+  </script>
+</body>
+</html>
